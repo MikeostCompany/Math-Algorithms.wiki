@@ -25,6 +25,14 @@
   - [Probability](https://mikeostcorp.github.io/Math-Algorithms/#probability)
   - [Placement (order is important)](https://mikeostcorp.github.io/Math-Algorithms/#placement-order-is-important)
   - [Combination (order is NOT important)](https://mikeostcorp.github.io/Math-Algorithms/#combination-order-is-not-important)
+  - [Bernoulli formula](https://mikeostcorp.github.io/Math-Algorithms/#bernoulli-formula)
+  - [Local Phi number](https://mikeostcorp.github.io/Math-Algorithms/#local-phi-number)
+  - [The Phi number for the Laplace integral formula](https://mikeostcorp.github.io/Math-Algorithms/#the-phi-number-for-the-laplace-integral-formula)
+  - [The finite part of the function for the number of the Laplace integral formula](https://mikeostcorp.github.io/Math-Algorithms/#the-finite-part-of-the-function-for-the-number-of-the-laplace-integral-formula)
+  - [Laplace's local theorem](https://mikeostcorp.github.io/Math-Algorithms/#laplaces-local-theorem)
+  - [Laplace integral theorem](https://mikeostcorp.github.io/Math-Algorithms/#laplace-integral-theorem)
+  - [Dispersion](https://mikeostcorp.github.io/Math-Algorithms/#dispersion)
+  - [Standard deviation of the variance from a random variable](https://mikeostcorp.github.io/Math-Algorithms/#standard-deviation-of-the-variance-from-a-random-variable)
 - [Numerical methods for solving nonlinear equations](https://mikeostcorp.github.io/Math-Algorithms/#numerical-methods-for-solving-nonlinear-equations)
   - [Half-division method](https://mikeostcorp.github.io/Math-Algorithms/#half-division-method)
   - [Secant method](https://mikeostcorp.github.io/Math-Algorithms/#secant-method)
@@ -83,6 +91,14 @@
   - [Вероятность](https://mikeostcorp.github.io/Math-Algorithms/#%D0%B2%D0%B5%D1%80%D0%BE%D1%8F%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C)
   - [Размещение (порядок важен)](https://mikeostcorp.github.io/Math-Algorithms/#%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-%D0%B2%D0%B0%D0%B6%D0%B5%D0%BD)
   - [Сочетание (порядок НЕ важен)](https://mikeostcorp.github.io/Math-Algorithms/#сочетание-порядок-не-важен)
+  - [Формула Бернулли](https://mikeostcorp.github.io/Math-Algorithms/#формула-бернулли)
+  - [Локальное число Фи](https://mikeostcorp.github.io/Math-Algorithms/#локальное-число-фи)
+  - [Число Фи для интегральной формулы Лапласа](https://mikeostcorp.github.io/Math-Algorithms/#число-фи-для-интегральной-формулы-лапласа)
+  - [Конечная часть функции для числа интегральной формулы Лапласа](https://mikeostcorp.github.io/Math-Algorithms/#конечная-часть-функции-для-числа-интегральной-формулы-лапласа)
+  - [Локальная теорема Лапласа](https://mikeostcorp.github.io/Math-Algorithms/#локальная-теорема-лапласа)
+  - [Интегральная теорема Лапласа](https://mikeostcorp.github.io/Math-Algorithms/#интегральная-теорема-лапласа)
+  - [Дисперсия](https://mikeostcorp.github.io/Math-Algorithms/#дисперсия)
+  - [Стандартное отклонение дисперсии от случайной величины](https://mikeostcorp.github.io/Math-Algorithms/#стандартное-отклонение-дисперсии-от-случайной-величины)
 - [Численные методы решения нелинейных уравнений](https://mikeostcorp.github.io/Math-Algorithms/#%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B-%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BD%D0%B5%D0%BB%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D1%8B%D1%85-%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B9)
   - [Метод бисекции(деление пополам)](https://mikeostcorp.github.io/Math-Algorithms/#%D0%BC%D0%B5%D1%82%D0%BE%D0%B4-%D0%B1%D0%B8%D1%81%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE%D0%BF%D0%BE%D0%BB%D0%B0%D0%BC)
   - [Метод секущих](https://mikeostcorp.github.io/Math-Algorithms/#%D0%BC%D0%B5%D1%82%D0%BE%D0%B4-%D1%81%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D1%85)
@@ -213,68 +229,71 @@ As input arguments ```n``` and ```m```, a set of ```n``` elements chosen from th
 <br/>
 
 - ### _Bernoulli formula_
-```c++
+```c++ 
 long double bern(uint64_t n, uint64_t k, long double p)
 ```
-The argument ```n``` is the total number of trials, ```k``` is the number of favorable trials, ```p``` is the chance of a favorable outcome. The function returns the probability of the given event.
+As input arguments the function takes ```n``` - total number of trials, ```k``` - number of favorable trials, ```p``` - chance of favorable outcome. The function returns the probability of a given event.
+
+<br/>
+
+- ### _Local Phi number_
+```c++ 
+long double fiLocal(long double x)
+```
+The function takes ```x``` - any number as an input argument. The function returns the value of the local number Phi from the given number.
+
+<br/>
+
+- ### _The Phi number for the Laplace integral formula_
+```c++ 
+long double fiIntegral(long double x)
+```
+The function takes ```x``` - any number as an input argument. The function returns the value of Phi from the given number for the Laplace integral formula.
+
+<br/>
+
+- ### _The finite part of the function for the number of the Laplace integral formula_
+```c++ 
+ double endLaplaceTheorem(double x) 
+```
+The function takes ```x``` - any number as an input argument. The function returns a finite number in the Laplace integral formula.
+_Comment: A useful practical application of this function is in calculations in the Laplace integral formula._
 
 <br/>
 
 - ### _Laplace's local theorem_
-```c++
-long double lLaplace(long double n, long double p, long double k)
+```c++ 
+long double lLaplace(long double n, long double k, long double p)
 ```
-The argument ```n``` is the total number of trials, ```k``` is the number of favorable trials, ```p``` is the chance of a favorable outcome. The function returns the probability of the given event.
-
-Important! The function has a subfunction to help with calculations.
-
-Example:
-```c++
-long double fiLocal(long double x)
-```
-Phi number for the local Laplace theorem.
+As input arguments the function takes ```n``` - total number of trials, ```k``` - number of favorable trials, ```p``` - chance of favorable outcome. The function returns the probability of a given event.
 
 <br/>
 
-- ### _Laplace's integral theorem_
-```c++
+- ### _Laplace integral theorem_
+```c++ 
 long double iLaplace(long double k1, long double k2, long double n, long double p)
 ```
-As an argument ```k1``` - the event will occur at least n times ```k2``` - the event will occur no more than m times, the total number of trials is taken as the argument ```n```, ```p ``` - chance of a favorable outcome. The function returns the probability of the given event.
-
-Important! The function has subfunctions that aid in probability calculations.
-
-List :
-```c++
- long double fiIntegral(long double x)
-```
-Needed to find the phi integral.
-```c++
-double endLaplaceTheorem(double x)
-```
-The final part of the function for the number phi.
+As input arguments the function takes ```k1``` - number of times at least the event will occur, ```k2``` - number of times at most the event will occur, ```n``` - total number of trials, ```p``` - chance of favorable outcome. The function returns the probability of a given event.
 
 <br/>
 
 - ### _Dispersion_
-```c++
+```c++ 
 template <typename typeArr1, typename typeArr2>
-long double dispersion(typeArr1 x[], typeArr2 p[], const int size)
+long double dispersion(typeArr1* x, typeArr2* p, const int size)
 ```
-As an argument ```x``` - an array with numbers, ```p``` - the probability of numbers, ```size``` - the size of one of the arrays. The function returns the variance of the value.
-
-Important! The size of both arrays must be the same.
+As input arguments the function takes ```x``` - pointer to the first element of the array of random variables, ```p``` - pointer to the first element of the array of probabilities of random variables, ```size``` - size of one of the arrays. The function returns the variance of the value.
+Important: The size of both arrays must be the same.
 
 <br/>
 
-- ### _Standard deviation of variance from random variable_
-```c++
+- ### _Standard deviation of the variance from a random variable_
+```c++ 
 template <typename typeArr1, typename typeArr2>
-long double sDev(typeArr1 x[], typeArr2 p[], const int size)
+long double sDev(typeArr1* x, typeArr2* p, const int size)
 ```
-As an argument ```x``` - an array with numbers, ```p``` - the probability of numbers, ```size``` - the size of one of the arrays. The function returns the deviation of the variance from a random variable.
-
-Important! The size of both arrays must be the same.
+As input arguments the function takes ```x``` - pointer to the first element of the array of random variables, ```p``` - pointer to the first element of the array of probabilities of random variables, ```size``` - size of one of the arrays. The function returns the variance deviation from a random variable.
+Important: The size of both arrays must be the same.
 
 <br/>
 
@@ -764,23 +783,40 @@ uint64_t comC(uint64_t n, uint64_t m)
 ```c++ 
 long double bern(uint64_t n, uint64_t k, long double p)
 ```
-В качестве аргумента ```n``` принимается общее количество испытаний, ```k``` - количество благоприятных испытаний, ```p``` - шанс благоприятного исхода. Функция возвращает вероятность заданого события.
+В качестве входных аргументов функция принимает ```n``` - общее количество испытаний, ```k``` - количество благоприятных испытаний, ```p``` - шанс благоприятного исхода. Функция возвращает вероятность заданного события.
+
+<br/>
+
+- ### _Локальное число Фи_
+```c++ 
+long double fiLocal(long double x)
+```
+В качестве входного аргумента функция принимает ```x``` - любое число. Функция возвращает значение локального числа Фи от заданного числа.
+
+<br/>
+
+- ### _Число Фи для интегральной формулы Лапласа_
+```c++ 
+long double fiIntegral(long double x)
+```
+В качестве входного аргумента функция принимает ```x``` - любое число. Функция возвращает значение числа Фи от заданного числа для интегральной формулы Лапласа.
+
+<br/>
+
+- ### _Конечная часть функции для числа интегральной формулы Лапласа_
+```c++ 
+ double endLaplaceTheorem(double x) 
+```
+В качестве входного аргумента функция принимает ```x``` - любое число. Функция возвращает конечное число в интегральной формуле Лапласа.
+_Комментарий: полезное практическое применение данная функция находит при расчетах в интегральной формуле Лапласа._
 
 <br/>
 
 - ### _Локальная теорема Лапласа_
 ```c++ 
-long double lLaplace(long double n, long double p, long double k)
+long double lLaplace(long double n, long double k, long double p)
 ```
-В качестве аргумента ```n``` принимается общее количество испытаний, ```k``` - количество благоприятных испытаний, ```p``` - шанс благоприятного исхода. Функция возвращает вероятность заданого события.
-
-Важно! Функция имеет подфункцию для помощи в вычеслениях.
-
-Пример: 
-```c++ 
-long double fiLocal(long double x)
-```
-Число фи для локальной теоремы Лапласа.
+В качестве входных аргументов функция принимает ```n``` - общее количество испытаний, ```k``` - количество благоприятных испытаний, ```p``` - шанс благоприятного исхода. Функция возвращает вероятность заданного события.
 
 <br/>
 
@@ -788,29 +824,16 @@ long double fiLocal(long double x)
 ```c++ 
 long double iLaplace(long double k1, long double k2, long double n, long double p)
 ```
-В качестве аргумента ```k1``` - событие наступит n не менее раз ```k2``` - событие наступит не более m раз, за аргумент ```n``` принимается общее количество испытаний, ```p``` - шанс благоприятного исхода. Функция возвращает вероятность заданого события.
-
-Важно! Функция имеет подфункции которые помогают в вычеслениях вероятности. 
-
-Список : 
-```c++ 
- long double fiIntegral(long double x)
-```
-Нужна для поиска фи интеграла.
-```c++ 
-double endLaplaceTheorem(double x)
-```
-Конечная часть функции для числа фи.
+В качестве входных аргументов функция принимает ```k1``` - количество раз, не менее которых событие наступит, ```k2``` - количество раз, не более которых событие наступит, ```n``` - общее количество испытаний, ```p``` - шанс благоприятного исхода. Функция возвращает вероятность заданного события.
 
 <br/>
 
 - ### _Дисперсия_
 ```c++ 
 template <typename typeArr1, typename typeArr2>
-long double dispersion(typeArr1 x[], typeArr2 p[], const int size)
+long double dispersion(typeArr1* x, typeArr2* p, const int size)
 ```
-В качестве аргумента ```x``` - принимается массив с числами, ```p``` - вероятность чисел,  ```size``` - размер одного из массивов. Функция возвращает дисперсию величины.
-
+В качестве входных аргументов функция принимает ```x``` - указатель на первый элемент массива случайных величин, ```p``` - указатель на первый элемент массива вероятностей случайных величин,  ```size``` - размер одного из массивов. Функция возвращает дисперсию величины.
 Важно! Размер обоих массивов должен быть одинаковым.
 
 <br/>
@@ -818,10 +841,9 @@ long double dispersion(typeArr1 x[], typeArr2 p[], const int size)
 - ### _Стандартное отклонение дисперсии от случайной величины_
 ```c++ 
 template <typename typeArr1, typename typeArr2>
-long double sDev(typeArr1 x[], typeArr2 p[], const int size)
+long double sDev(typeArr1* x, typeArr2* p, const int size)
 ```
-В качестве аргумента ```x``` - принимается массив с числами, ```p``` - вероятность чисел,  ```size``` - размер одного из массивов. Функция возвращает отклонение дисперсии от случайной величины.
-
+В качестве входных аргументов функция принимает ```x``` - указатель на первый элемент массива случайных величин, ```p``` - указатель на первый элемент массива вероятностей случайных величин,  ```size``` - размер одного из массивов. Функция возвращает отклонение дисперсии от случайной величины.
 Важно! Размер обоих массивов должен быть одинаковым.
 
 <br/>
