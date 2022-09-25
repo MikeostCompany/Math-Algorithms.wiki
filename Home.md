@@ -219,7 +219,7 @@ As input arguments ```m``` and ```n```, an ordered set of ```m``` different elem
 
 - ### _Combination (order is NOT important)_
 ```c++ 
-uint64_t comС(uint64_t m, uint64_t n)
+uint64_t comC(uint64_t m, uint64_t n)
 ```
 <img src="https://xn----8sbanwvcjzh9e.xn--p1ai/wp-content/uploads/formula-sochetaniya-kombinatorika_57.jpg" alt="Combination" data-canonical-src="https://xn----8sbanwvcjzh9e.xn--p1ai/wp-content/uploads/formula-sochetaniya-kombinatorika_57.jpg" width="240" height="100"><br/><br/>
 As input arguments ```m``` and ```n```, a set of ```m``` elements chosen from the ```n``` element set, which does not take into account the order of elements. It is important that ```n``` > ```m```. The function returns the number of combinations.
